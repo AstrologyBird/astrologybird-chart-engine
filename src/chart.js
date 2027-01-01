@@ -111,7 +111,7 @@ function parseDate(date) {
   if (!m) throw new InputError('date must be YYYY-MM-DD');
   const [year, month, day] = [Number(m[1]), Number(m[2]), Number(m[3])];
   if (month < 1 || month > 12 || day < 1 || day > 31) throw new InputError('date is out of range');
-  if (year < 1800 || year > 2399) throw new InputError('date must be between 1800 and 2399');
+  if (year < 1600 || year > 2399) throw new InputError('date must be between 1600 and 2399');
   return { year, month, day };
 }
 
