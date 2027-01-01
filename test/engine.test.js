@@ -99,3 +99,13 @@ test('chart includes the centaurs Chiron, Pholus and Nessus', () => {
   assert.equal(by.pholus.sign, 'cancer');
   assert.equal(by.nessus.sign, 'libra');
 });
+
+test('charts before 1800 use the 1600–1799 ephemeris files', () => {
+  const c = computeChart({ date: '1775-12-16', time: '23:45', lat: 51.2306, lon: -1.2181, timezone: 'Europe/London' });
+  const sun = c.points.find((p) => p.key === 'sun');
+  const chiron = c.points.find((p) => p.key === 'chiron');
+  assert.equal(sun.sign, 'sagittarius');
+  assert.equal(sun.degree, 24);
+  assert.ok(chiron && Number.isFinite(chiron.longitude));
+  assert.throws(() => computeChart({ date: '1599-12-31', time: '12:00', lat: 52, lon: 5, timezone: 'Europe/Amsterdam' }), /1600/);
+});
